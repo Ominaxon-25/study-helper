@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Helper</title>
+  <meta name="description" content="A modern student study helper with daily schedule, homework tracker and study tips. Supports English, Russian and Uzbek." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <h1 data-i18n="siteTitle">Study Helper</h1>
+      </div>
+      <nav class="lang-switcher" aria-label="Language selector">
+        <button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn"        id="lang-ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn"        id="lang-uz" onclick="setLang('uz')">UZ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ TAB NAV ═════════════════════════════════════════════ -->
+  <nav class="tab-nav" aria-label="View switcher">
+    <button class="tab-btn active" data-view="today" onclick="showView('today')" data-i18n="tabToday">Today</button>
+    <button class="tab-btn"        data-view="history" onclick="showView('history')" data-i18n="tabHistory">History</button>
+  </nav>
+
+  <!-- ══ VIEW: TODAY ═════════════════════════════════════════ -->
+  <div id="view-today">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Welcome banner">
+      <p class="hero-date" id="hero-date"></p>
+      <p class="hero-greeting" data-i18n="heroGreeting">Good morning, Student! 👋</p>
+      <p class="hero-sub"     data-i18n="heroSub">Stay focused. Stay consistent.</p>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+
+      <!-- Daily Schedule -->
+      <section class="card" aria-labelledby="schedule-heading">
+        <div class="card-header">
+          <span class="card-icon">🗓️</span>
+          <h2 id="schedule-heading" data-i18n="scheduleTitle">Daily Schedule</h2>
+        </div>
+        <ul class="schedule-list" id="schedule-list"></ul>
+      </section>
+
+      <!-- Homework To-Do -->
+      <section class="card" aria-labelledby="todo-heading">
+        <div class="card-header">
+          <span class="card-icon">✅</span>
+          <h2 id="todo-heading" data-i18n="todoTitle">Homework To-Do</h2>
+        </div>
+        <div class="todo-input-row">
+          <input
+            type="text"
+            id="task-input"
+            maxlength="120"
+            data-i18n-placeholder="todoPlaceholder"
+            placeholder="Add a new task…"
+            aria-label="New homework task"
+          />
+          <button id="add-task-btn" onclick="addTask()" aria-label="Add task" title="Add task">＋</button>
+        </div>
+        <ul class="todo-list" id="todo-list">
+          <li class="todo-empty-msg" id="todo-empty" data-i18n="todoEmpty">No tasks yet. Add one above!</li>
+        </ul>
+      </section>
+
+      <!-- Study Tips -->
+      <section class="card tips-card" aria-labelledby="tips-heading">
+        <div class="card-header">
+          <span class="card-icon">💡</span>
+          <h2 id="tips-heading" data-i18n="tipsTitle">Study Tips</h2>
+        </div>
+        <ul class="tips-list" id="tips-list"></ul>
+      </section>
+
+    </main>
+  </div><!-- /view-today -->
+
+  <!-- ══ VIEW: HISTORY ════════════════════════════════════════ -->
+  <div id="view-history" style="display:none">
+    <div class="history-section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📅</span>
+          <h2 data-i18n="historyTitle">Past Days</h2>
+        </div>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </div><!-- /view-history -->
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <span data-i18n="footer">Made with ❤️ for students everywhere</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
